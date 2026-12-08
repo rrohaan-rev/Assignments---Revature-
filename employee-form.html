@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Registration</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+      color: #333;
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 5px;
+      background: linear-gradient(90deg, #4a6cf7, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body > p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      border-top: 6px solid #6366f1;
+      box-shadow: 0 10px 30px rgba(80, 70, 180, 0.15);
+    }
+
+    fieldset {
+      border: 1px solid #e3e6f0;
+      border-radius: 12px;
+      padding: 20px;
+      background: #fafbff;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+
+    fieldset:hover {
+      border-color: #c7cdf8;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
+    }
+
+    legend {
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(90deg, #4a6cf7, #8b5cf6);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    fieldset p {
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+      margin: 0 0 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 5px;
+      border: 1px solid #ccd3de;
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #a5b4fc;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    input[type="radio"] + label,
+    input[type="checkbox"] + label {
+      font-weight: normal;
+      margin-right: 15px;
+      cursor: pointer;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"],
+    input[type="range"] {
+      accent-color: #6366f1;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    input[type="color"] {
+      width: 50px;
+      height: 35px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    small {
+      color: #888;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(90deg, #4a6cf7, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    button[type="submit"]:hover {
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+    }
+
+    button[type="reset"] {
+      background: #eef0f6;
+      color: #444;
+    }
+
+    button[type="reset"]:hover {
+      background: #e2e5ef;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Employee Registration</h1>
+  <p>Please complete the form to register a new employee.</p>
+
+  <form>
+
+    <fieldset>
+      <legend>Personal Information</legend>
+
+      <label for="firstName">First Name *</label><br>
+      <input type="text" id="firstName" name="firstName" required><br><br>
+
+      <label for="lastName">Last Name *</label><br>
+      <input type="text" id="lastName" name="lastName" required><br><br>
+
+      <label for="dob">Date of Birth *</label><br>
+      <input type="date" id="dob" name="dob" required><br><br>
+
+      <p>Gender *</p>
+      <input type="radio" id="male" name="gender" value="male" required>
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female">
+      <label for="female">Female</label>
+      <input type="radio" id="other" name="gender" value="other">
+      <label for="other">Other</label>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+      <legend>Contact Information</legend>
+
+      <label for="email">Email Address *</label><br>
+      <input type="email" id="email" name="email" required><br><br>
+
+      <label for="mobile">Mobile Number *</label><br>
+      <input type="tel" id="mobile" name="mobile" placeholder="10-digit number" pattern="[0-9]{10}" required><br><br>
+
+      <label for="address">Address</label><br>
+      <textarea id="address" name="address" rows="3" cols="40"></textarea><br><br>
+
+      <label for="city">City</label><br>
+      <input type="text" id="city" name="city"><br><br>
+
+      <label for="postalCode">Postal Code</label><br>
+      <input type="text" id="postalCode" name="postalCode" placeholder="6-digit PIN" pattern="[0-9]{6}">
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+      <legend>Employment Information</legend>
+
+      <label for="employeeId">Employee ID *</label><br>
+      <input type="text" id="employeeId" name="employeeId" required><br><br>
+
+      <label for="department">Department *</label><br>
+      <select id="department" name="department" required>
+        <option value="">-- Select Department --</option>
+        <option value="hr">HR</option>
+        <option value="it">IT</option>
+        <option value="finance">Finance</option>
+        <option value="sales">Sales</option>
+        <option value="marketing">Marketing</option>
+      </select><br><br>
+
+      <label for="designation">Designation *</label><br>
+      <input type="text" id="designation" name="designation" required><br><br>
+
+      <label for="joiningDate">Date of Joining *</label><br>
+      <input type="date" id="joiningDate" name="joiningDate" required><br><br>
+
+      <label for="salary">Annual Salary (₹)</label><br>
+      <input type="number" id="salary" name="salary" min="0"><br><br>
+
+      <label for="employmentType">Employment Type *</label><br>
+      <select id="employmentType" name="employmentType" required>
+        <option value="">-- Select Type --</option>
+        <option value="fulltime">Full-time</option>
+        <option value="parttime">Part-time</option>
+        <option value="contract">Contract</option>
+        <option value="intern">Intern</option>
+      </select>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+      <legend>Additional Details</legend>
+
+      <label for="photo">Upload Employee Photo</label><br>
+      <input type="file" id="photo" name="photo" accept="image/*"><br>
+      <small>Choose an image file.</small><br><br>
+
+      <label for="cardColour">Preferred ID Card Colour</label><br>
+      <input type="color" id="cardColour" name="cardColour" value="#0000ff"><br><br>
+
+      <label for="experience">Years of Experience</label><br>
+      <input type="range" id="experience" name="experience" min="0" max="30" value="2"><br><br>
+
+      <p>Skills</p>
+      <input type="checkbox" id="java" name="skills" value="java">
+      <label for="java">Java</label>
+      <input type="checkbox" id="python" name="skills" value="python">
+      <label for="python">Python</label>
+      <input type="checkbox" id="react" name="skills" value="react">
+      <label for="react">React</label>
+      <input type="checkbox" id="sql" name="skills" value="sql">
+      <label for="sql">SQL</label>
+      <input type="checkbox" id="cloud" name="skills" value="cloud">
+      <label for="cloud">Cloud</label>
+    </fieldset>
+
+    <br>
+
+    <input type="checkbox" id="confirm" name="confirm" required>
+    <label for="confirm">I confirm that the information provided is correct. *</label>
+    <br><br>
+
+    <button type="reset">Clear Form</button>
+    <button type="submit">Register Employee</button>
+
+  </form>
+
+</body>
+</html>
