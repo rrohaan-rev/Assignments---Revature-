@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        #app {
+            background-color: white;
+            width: 380px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        #taskInput {
+            padding: 8px;
+            width: 220px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        #counter {
+            font-size: 12px;
+            color: gray;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        li span {
+            flex: 1;
+        }
+
+        /* added by JS when a task is marked completed */
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .deleteBtn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <h2>My To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter a task">
+        <button id="addBtn">Add Task</button>
+        <p id="counter">0 / 25 characters</p>
+
+        <p id="message">No tasks yet. Add one!</p>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        // ---------- 1. Grab the elements ----------
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const counter = document.getElementById("counter");
+        const message = document.getElementById("message");
+        const taskList = document.getElementById("taskList");
+
+        // ---------- 2. The array that stores all tasks ----------
+        // Each task looks like: { text: "Buy milk", done: false }
+        let tasks = [];
+
+        const MAX_LENGTH = 25;
+
+        // ---------- 3. Show a message in a color ----------
+        function showMessage(text, color) {
+            message.textContent = text;
+            message.style.color = color;
+        }
+
+        // ---------- 4. Add a new task ----------
+        function addTask() {
+            const text = taskInput.value.trim();   // trim() removes extra spaces
+
+            // Validation 1: empty
+            if (text === "") {
+                showMessage("Please enter a task.", "red");
+                return;                            // stop here
+            }
+
+            // Validation 2: too long
+            if (text.length > MAX_LENGTH) {
+                showMessage(`Task must be ${MAX_LENGTH} characters or less.`, "red");
+                return;
+            }
+
+            tasks.push({ text: text, done: false }); // add to the array
+
+            taskInput.value = "";                  // clear the input field
+            counter.textContent = `0 / ${MAX_LENGTH} characters`;
+            counter.style.color = "gray";
+
+            showMessage(`Task "${text}" added!`, "green");
+            displayTasks();
+        }
+
+        // ---------- 5. Display all tasks ----------
+        function displayTasks() {
+            taskList.innerHTML = "";               // wipe the list, then rebuild it
+
+            for (let i = 0; i < tasks.length; i++) {
+                const task = tasks[i];
+
+                // <li>
+                const li = document.createElement("li");
+
+                // checkbox to mark completed
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.done;
+                checkbox.addEventListener("change", function () {
+                    toggleTask(i);
+                });
+
+                // task text
+                const span = document.createElement("span");
+                span.textContent = task.text;
+                if (task.done) {
+                    span.classList.add("completed");
+                }
+
+                // delete button
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.className = "deleteBtn";
+                deleteBtn.addEventListener("click", function () {
+                    deleteTask(i);
+                });
+
+                // put the pieces inside the <li>, then the <li> inside the <ul>
+                li.appendChild(checkbox);
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+                taskList.appendChild(li);
+            }
+        }
+
+        // ---------- 6. Mark task completed / not completed ----------
+        function toggleTask(index) {
+            tasks[index].done = !tasks[index].done;   // flip true <-> false
+
+            if (tasks[index].done) {
+                showMessage(`"${tasks[index].text}" marked as completed.`, "blue");
+            } else {
+                showMessage(`"${tasks[index].text}" marked as not completed.`, "orange");
+            }
+            displayTasks();
+        }
+
+        // ---------- 7. Delete a task ----------
+        function deleteTask(index) {
+            const removed = tasks[index].text;
+            tasks.splice(index, 1);                // remove 1 item at this position
+
+            if (tasks.length === 0) {
+                showMessage(`"${removed}" deleted. No tasks left.`, "gray");
+            } else {
+                showMessage(`"${removed}" deleted.`, "red");
+            }
+            displayTasks();
+        }
+
+        // ---------- 8. Event listeners ----------
+
+        // Click the button -> add task
+        addBtn.addEventListener("click", addTask);
+
+        // Press Enter in the box -> add task
+        taskInput.addEventListener("keyup", function (event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+
+        // Live character counter while typing
+        taskInput.addEventListener("input", function () {
+            const length = taskInput.value.length;
+            counter.textContent = `${length} / ${MAX_LENGTH} characters`;
+
+            if (length > MAX_LENGTH) {
+                counter.style.color = "red";
+            } else {
+                counter.style.color = "gray";
+            }
+        });
+    </script>
+
+</body>
+</html>
