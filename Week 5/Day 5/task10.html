@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 10 - User Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 700px; }
+    #dashboard { margin-top: 16px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; min-height: 40px; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>User Dashboard</h1>
+  <label for="userId">User ID (1–10):</label>
+  <input type="number" id="userId" value="1" min="1" max="10">
+  <button id="showBtn">Show Dashboard</button>
+  <button id="compareBtn">Compare Timing (see console)</button>
+
+  <div id="dashboard"></div>
+
+  <script src="task10.js"></script>
+</body>
+</html>

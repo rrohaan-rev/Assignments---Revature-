@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 9 - async / await</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 700px; }
+    #output, #list { margin-top: 16px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; min-height: 40px; }
+    #loading { color: #555; font-style: italic; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Get a Post (async / await)</h1>
+  <label for="postId">Post ID:</label>
+  <input type="number" id="postId" value="1" min="1">
+  <button id="getBtn">Get Post</button>
+  <p id="loading" hidden>Loading...</p>
+  <div id="output"></div>
+
+  <h2>Posts 1, 2, 3 (one after another)</h2>
+  <button id="seqBtn">Load Posts 1–3</button>
+  <ol id="list"></ol>
+
+  <script src="task9.js"></script>
+</body>
+</html>
